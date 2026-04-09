@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>जय भीम युवा कमेटी</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body { font-family: sans-serif; }
+.dark { background:#0f172a; color:white; }
+
+.btn {
+  background:#1e3a8a;
+  color:white;
+  padding:8px 16px;
+  border-radius:8px;
+}
+</style>
+</head>
+
+<body class="bg-gray-100">
+
+<!-- NAV -->
+<div class="flex justify-between p-4 bg-white shadow">
+<h1 class="font-bold">जय भीम युवा कमेटी</h1>
+
+<div class="space-x-2">
+<button onclick="toggleDark()" class="btn">🌙</button>
+<button onclick="login()" class="btn">Admin</button>
+</div>
+</div>
+
+<!-- HERO -->
+<div class="text-center p-10">
+<h1 class="text-3xl font-bold">डॉ. अंबेडकर</h1>
+<p>शिक्षित बनो, संगठित रहो, संघर्ष करो</p>
+</div>
+
+<!-- MEMBERS -->
+<div class="p-6">
+<h2 class="text-xl font-bold mb-4">टीम</h2>
+
+<div id="members" class="grid md:grid-cols-3 gap-4"></div>
+
+<input id="name" placeholder="नाम" class="border p-2 mt-4">
+<input id="role" placeholder="पद" class="border p-2 mt-4">
+
+<button onclick="addMember()" class="btn mt-2">जोड़ें</button>
+</div>
+
+<!-- GALLERY -->
+<div class="p-6 bg-white">
+<h2 class="text-xl font-bold mb-4">गैलरी</h2>
+
+<div id="gallery" class="grid md:grid-cols-3 gap-4"></div>
+
+<input type="file" id="file" class="mt-4">
+<button onclick="uploadImage()" class="btn mt-2">अपलोड</button>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="fixed bottom-5 right-5 bg-black text-white px-4 py-2 hidden"></div>
+
+<script>
+
+// DARK MODE
+function toggleDark(){
+ document.body.classList.toggle("dark");
+}
+
+// LOGIN
+function login(){
+ let pass = prompt("Password डालें");
+ if(pass==="1234"){
+   alert("Admin Login Success");
+ } else {
+   alert("गलत पासवर्ड");
+ }
+}
+
+// TOAST
+function showToast(msg){
+ let t = document.getElementById("toast");
+ t.innerText = msg;
+ t.style.display="block";
+ setTimeout(()=>t.style.display="none",2000);
+}
+
+// MEMBERS
+function loadMembers(){
+ let data = JSON.parse(localStorage.getItem("members")) || [];
+ let div = document.getElementById("members");
+ div.innerHTML="";
+ data.forEach(m=>{
+   div.innerHTML += `<div class="bg-white p-4 rounded shadow">
+   <h3 class="font-bold">${m.name}</h3>
+   <p>${m.role}</p>
+   </div>`;
+ });
+}
+
+function addMember(){
+ let name = document.getElementById("name").value;
+ let role = document.getElementById("role").value;
+
+ let data = JSON.parse(localStorage.getItem("members")) || [];
+ data.push({name,role});
+ localStorage.setItem("members", JSON.stringify(data));
+
+ loadMembers();
+ showToast("Member Added");
+}
+
+// GALLERY
+function loadGallery(){
+ let data = JSON.parse(localStorage.getItem("gallery")) || [];
+ let div = document.getElementById("gallery");
+ div.innerHTML="";
+ data.forEach(img=>{
+   div.innerHTML += `<img src="${img}" class="rounded shadow">`;
+ });
+}
+
+function uploadImage(){
+ let file = document.getElementById("file").files[0];
+ let reader = new FileReader();
+
+ reader.onload = function(e){
+   let data = JSON.parse(localStorage.getItem("gallery")) || [];
+   data.push(e.target.result);
+   localStorage.setItem("gallery", JSON.stringify(data));
+
+   loadGallery();
+   showToast("Image Uploaded");
+ }
+
+ reader.readAsDataURL(file);
+}
+
+// INIT
+loadMembers();
+loadGallery();
+
+</script>
+
+</body>
+</html><meta charset="UTF-8"><meta charset="UTF-8"><html>
+
+</html><html>
+
+</html><html>
+
+</html><html>
+
+</html><html>
+
+</html><html>
+
+</html><head>
+
+</head><head>
+
+</head><html>
+
+</html><html>
+
+</html><style>
+
+</style><script>
+
+</script><link rel="stylesheet" href=""><meta charset="UTF-8"><title></title>
